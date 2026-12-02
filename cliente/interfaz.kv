@@ -1,0 +1,476 @@
+#:kivy 2.3.0
+
+<BarraAviso>:
+    size_hint_y: None
+    height: 0
+    opacity: 0
+    color: 1, 1, 1, 1
+    font_size: "14sp"
+    halign: "center"
+    valign: "middle"
+    padding: 10, 6
+    text_size: self.size
+    canvas.before:
+        Color:
+            rgba: self.fondo
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+<Encabezado@BoxLayout>:
+    texto: ""
+    size_hint_y: None
+    height: 62
+    padding: 16, 10
+    canvas.before:
+        Color:
+            rgba: 0.102, 0.212, 0.365, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    Label:
+        text: root.texto
+        color: 1, 1, 1, 1
+        font_size: "20sp"
+        bold: True
+        halign: "left"
+        valign: "middle"
+        text_size: self.size
+
+<Etiqueta@Label>:
+    color: 0.290, 0.333, 0.408, 1
+    font_size: "13sp"
+    size_hint_y: None
+    height: 20
+    halign: "left"
+    valign: "middle"
+    text_size: self.size
+
+<Campo@TextInput>:
+    size_hint_y: None
+    height: 42
+    multiline: False
+    padding: [12, 11]
+    font_size: "15sp"
+    foreground_color: 0.10, 0.12, 0.16, 1
+    background_color: 1, 1, 1, 1
+    hint_text_color: 0.55, 0.60, 0.66, 1
+    cursor_color: 0.10, 0.14, 0.22, 1
+    write_tab: False
+
+<Boton@Button>:
+    background_normal: ""
+    background_down: ""
+    background_color: 0.169, 0.424, 0.690, 1
+    color: 1, 1, 1, 1
+    size_hint_y: None
+    height: 46
+    font_size: "15sp"
+    bold: True
+
+<BotonClaro@Button>:
+    background_normal: ""
+    background_down: ""
+    background_color: 0.886, 0.910, 0.937, 1
+    color: 0.102, 0.212, 0.365, 1
+    size_hint_y: None
+    height: 46
+    font_size: "15sp"
+
+<Raiz@BoxLayout>:
+    orientation: "vertical"
+    BarraAviso:
+        id: aviso
+    ScreenManager:
+        id: pantallas
+
+<Formulario@BoxLayout>:
+    orientation: "vertical"
+    size_hint_y: None
+    height: self.minimum_height
+    spacing: 8
+    padding: 16, 14
+
+<PantallaLogin>:
+    BoxLayout:
+        orientation: "vertical"
+        Encabezado:
+            texto: "Iniciar sesión"
+        ScrollView:
+            do_scroll_x: False
+            bar_width: 6
+            Formulario:
+                Etiqueta:
+                    text: "Corte 4 · Kivy · ejercicio 16, Contratos"
+                    height: 22
+                Etiqueta:
+                    text: "URL del API"
+                Campo:
+                    id: url
+                    hint_text: "http://127.0.0.1:8000"
+                Etiqueta:
+                    text: "Usuario"
+                Campo:
+                    id: usuario
+                    hint_text: "username"
+                Etiqueta:
+                    text: "Clave"
+                Campo:
+                    id: clave
+                    password: True
+                    hint_text: "clave"
+                Boton:
+                    text: "Entrar"
+                    on_release: root.entrar()
+                BotonClaro:
+                    text: "Crear usuario"
+                    on_release: root.ir_registro()
+                Etiqueta:
+                    text: "Recordar clave por email"
+                Campo:
+                    id: email
+                    hint_text: "correo de la cuenta"
+                BotonClaro:
+                    text: "Enviar clave temporal"
+                    on_release: root.recuperar()
+
+<PantallaRegistro>:
+    BoxLayout:
+        orientation: "vertical"
+        Encabezado:
+            texto: "Crear usuario"
+        ScrollView:
+            do_scroll_x: False
+            bar_width: 6
+            Formulario:
+                Etiqueta:
+                    text: "La URL se toma de la pantalla de inicio."
+                    height: 22
+                Etiqueta:
+                    text: "Nombre"
+                Campo:
+                    id: nombre
+                    hint_text: "Nombre completo"
+                Etiqueta:
+                    text: "Usuario"
+                Campo:
+                    id: usuario
+                    hint_text: "mínimo 3 caracteres"
+                Etiqueta:
+                    text: "Email"
+                Campo:
+                    id: email
+                    hint_text: "correo@ejemplo.com"
+                Etiqueta:
+                    text: "Clave"
+                Campo:
+                    id: clave
+                    password: True
+                    hint_text: "mínimo 4 caracteres"
+                Etiqueta:
+                    text: "Confirmar clave"
+                Campo:
+                    id: clave2
+                    password: True
+                Boton:
+                    text: "Registrar"
+                    on_release: root.registrar()
+                BotonClaro:
+                    text: "Volver"
+                    on_release: app.root.ids.pantallas.current = "login"
+
+<PantallaMenu>:
+    BoxLayout:
+        orientation: "vertical"
+        Encabezado:
+            texto: "Menú"
+        ScrollView:
+            do_scroll_x: False
+            bar_width: 6
+            Formulario:
+                Label:
+                    id: sesion
+                    text: "Usuario:"
+                    color: 0.102, 0.212, 0.365, 1
+                    font_size: "16sp"
+                    bold: True
+                    size_hint_y: None
+                    height: 28
+                    halign: "left"
+                    text_size: self.size
+                Label:
+                    text: "En Contratos, el reloj marca vigente o vencido y el GPS muestra la ubicación."
+                    color: 0.290, 0.333, 0.408, 1
+                    font_size: "14sp"
+                    size_hint_y: None
+                    height: 52
+                    halign: "left"
+                    valign: "top"
+                    text_size: self.width, None
+                Boton:
+                    text: "Contratos"
+                    on_release: app.root.ids.pantallas.current = "contratos"
+                Boton:
+                    text: "Usuarios"
+                    on_release: app.root.ids.pantallas.current = "usuarios"
+                Etiqueta:
+                    text: "Clave actual"
+                Campo:
+                    id: actual
+                    password: True
+                Etiqueta:
+                    text: "Clave nueva"
+                Campo:
+                    id: nueva
+                    password: True
+                Boton:
+                    text: "Cambiar clave"
+                    on_release: root.cambiar_clave()
+                BotonClaro:
+                    text: "Cerrar sesión"
+                    on_release: root.salir()
+
+<PantallaContratos>:
+    BoxLayout:
+        orientation: "vertical"
+        Encabezado:
+            texto: "Contratos"
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: None
+            height: 74
+            padding: 16, 6
+            Label:
+                id: reloj
+                text: "Reloj: --"
+                color: 0.102, 0.212, 0.365, 1
+                font_size: "14sp"
+                size_hint_y: None
+                height: 20
+                halign: "left"
+                text_size: self.size
+            Label:
+                id: gps
+                text: "GPS: buscando ubicación"
+                color: 0.102, 0.212, 0.365, 1
+                font_size: "14sp"
+                size_hint_y: None
+                height: 20
+                halign: "left"
+                text_size: self.size
+            Label:
+                id: estado
+                text: "Estado: --"
+                color: 0.290, 0.333, 0.408, 1
+                font_size: "14sp"
+                bold: True
+                size_hint_y: None
+                height: 20
+                halign: "left"
+                text_size: self.size
+        ScrollView:
+            do_scroll_x: False
+            bar_width: 6
+            Formulario:
+                Etiqueta:
+                    text: "Reporte por empresa"
+                Campo:
+                    id: buscar_empresa
+                    hint_text: "empresa"
+                Etiqueta:
+                    text: "Reporte por empleado"
+                Campo:
+                    id: buscar_empleado
+                    hint_text: "empleado"
+                BoxLayout:
+                    size_hint_y: None
+                    height: 46
+                    spacing: 8
+                    Boton:
+                        text: "Reporte"
+                        size_hint_y: 1
+                        on_release: root.filtrar()
+                    BotonClaro:
+                        text: "Ver todos"
+                        size_hint_y: 1
+                        on_release: root.ver_todos()
+                Etiqueta:
+                    text: "Listado"
+                BoxLayout:
+                    id: lista
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: 46
+                    spacing: 6
+                Etiqueta:
+                    text: "Fecha de firma"
+                BoxLayout:
+                    size_hint_y: None
+                    height: 42
+                    spacing: 8
+                    Campo:
+                        id: fecha_firma
+                        hint_text: "dd/mm/aaaa"
+                        size_hint_y: 1
+                    BotonClaro:
+                        text: "Elegir"
+                        size_hint_x: None
+                        width: 88
+                        size_hint_y: 1
+                        on_release: root.abrir_fecha(fecha_firma)
+                Etiqueta:
+                    text: "Fecha de inicio"
+                BoxLayout:
+                    size_hint_y: None
+                    height: 42
+                    spacing: 8
+                    Campo:
+                        id: fecha_inicio
+                        hint_text: "dd/mm/aaaa"
+                        size_hint_y: 1
+                    BotonClaro:
+                        text: "Elegir"
+                        size_hint_x: None
+                        width: 88
+                        size_hint_y: 1
+                        on_release: root.abrir_fecha(fecha_inicio)
+                Etiqueta:
+                    text: "Fecha de fin"
+                BoxLayout:
+                    size_hint_y: None
+                    height: 42
+                    spacing: 8
+                    Campo:
+                        id: fecha_fin
+                        hint_text: "dd/mm/aaaa"
+                        size_hint_y: 1
+                        on_text: root.pintar_estado()
+                    BotonClaro:
+                        text: "Elegir"
+                        size_hint_x: None
+                        width: 88
+                        size_hint_y: 1
+                        on_release: root.abrir_fecha(fecha_fin)
+                Etiqueta:
+                    text: "Empresa"
+                Campo:
+                    id: empresa
+                Etiqueta:
+                    text: "Empleado"
+                Campo:
+                    id: empleado
+                Etiqueta:
+                    text: "Funciones"
+                Campo:
+                    id: funciones
+                    multiline: True
+                    height: 72
+                Etiqueta:
+                    text: "Monto"
+                Campo:
+                    id: monto
+                    hint_text: "1500000"
+                Etiqueta:
+                    text: "Frecuencia de pago"
+                Spinner:
+                    id: frecuencia
+                    text: "Seleccionar frecuencia"
+                    values: ["Semanal", "Quincenal", "Mensual", "Bimestral", "Trimestral", "Semestral", "Anual"]
+                    size_hint_y: None
+                    height: 44
+                    background_normal: ""
+                    background_color: 1, 1, 1, 1
+                    color: 0.10, 0.12, 0.16, 1
+                Boton:
+                    text: "Guardar"
+                    on_release: root.guardar()
+                BoxLayout:
+                    size_hint_y: None
+                    height: 46
+                    spacing: 8
+                    BotonClaro:
+                        text: "Nuevo"
+                        size_hint_y: 1
+                        on_release: root.limpiar()
+                    BotonClaro:
+                        text: "Eliminar"
+                        size_hint_y: 1
+                        on_release: root.eliminar()
+                BotonClaro:
+                    text: "Volver al menú"
+                    on_release: app.root.ids.pantallas.current = "menu"
+
+<PantallaUsuarios>:
+    BoxLayout:
+        orientation: "vertical"
+        Encabezado:
+            texto: "Usuarios"
+        ScrollView:
+            do_scroll_x: False
+            bar_width: 6
+            Formulario:
+                Etiqueta:
+                    text: "Reporte por nombre"
+                Campo:
+                    id: buscar_nombre
+                    hint_text: "nombre"
+                Etiqueta:
+                    text: "Reporte por email"
+                Campo:
+                    id: buscar_email
+                    hint_text: "email"
+                BoxLayout:
+                    size_hint_y: None
+                    height: 46
+                    spacing: 8
+                    Boton:
+                        text: "Reporte"
+                        size_hint_y: 1
+                        on_release: root.filtrar()
+                    BotonClaro:
+                        text: "Ver todos"
+                        size_hint_y: 1
+                        on_release: root.ver_todos()
+                Etiqueta:
+                    text: "Listado"
+                BoxLayout:
+                    id: lista
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: 46
+                    spacing: 6
+                Etiqueta:
+                    text: "Nombre"
+                Campo:
+                    id: nombre
+                Etiqueta:
+                    text: "Usuario"
+                Campo:
+                    id: usuario
+                Etiqueta:
+                    text: "Email"
+                Campo:
+                    id: email
+                Etiqueta:
+                    text: "Clave (vacía si no quiere cambiarla)"
+                Campo:
+                    id: clave
+                    password: True
+                Boton:
+                    text: "Guardar"
+                    on_release: root.guardar()
+                BoxLayout:
+                    size_hint_y: None
+                    height: 46
+                    spacing: 8
+                    BotonClaro:
+                        text: "Nuevo"
+                        size_hint_y: 1
+                        on_release: root.limpiar()
+                    BotonClaro:
+                        text: "Eliminar"
+                        size_hint_y: 1
+                        on_release: root.eliminar()
+                BotonClaro:
+                    text: "Volver al menú"
+                    on_release: app.root.ids.pantallas.current = "menu"
